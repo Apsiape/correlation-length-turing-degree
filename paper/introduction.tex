@@ -1,0 +1,63 @@
+\section{What can a correlation length be?}
+In Dobrushin's uniqueness regime \cite{dob68} every finite correlation is analytic in the interaction \cite[Thm.~2.1]{ds}. For Ising ferromagnets the Ornstein--Zernike theory gives an analytic directional law \cite[Thms.~A and B]{civ}. What can a correlation length actually be in the uniqueness regime? How uncomputable can it be, and which measurement determines its degree?
+
+At a computable interaction every finite correlation of computable probes is computable. Yet a fixed table with positive rational factors and Dobrushin row sum at most \(5/64\) already has a vertical all-local mass of halting degree that no finite pair of probes attains (Theorem~\ref{th:range}). All the uncomputability enters in passing to long distances: even with a unique high-temperature state, computable finite marginals and a common exponential decay bound can leave the sharp decay exponent uncomputable. The limit of a computable pair's decay roots, their limsup without a convergence assumption, and the supremum of pairwise limsups over finite probes can encode one, two and three Turing jumps, respectively. These are different physical quantities: a change of probe can change both the measured correlation length and its Turing degree. In one material every pair of single-site letter indicators gives a mass of halting degree, yet a two-site probe reveals a slower decay with computable mass \(\log16\). Even exact single-letter decay rates miss the slower two-site signal.
+
+The attractive ordered spins, time-reflection-positive laws and Potts, linear and subgroup cluster representations treated here all meet the same computability criterion. Certain correlations dominate all probes and can be multiplied into repeatable returns to the measured column. The mass then equals a computable convex bound. In full dimension a strict gap requires a unique maximizing corner, where signed contributions can cancel. In one fixed material, probes of growing support approach a three-jump decay root that no finite pair attains.
+
+Weak-coupling expansions yield the isolated mode of the Ornstein--Zernike picture: Paes-Leme's Proposition~4.2 \cite{paes}, as identified in \cite[p.~7]{civshell}. For planar finite-range interactions, Dobrushin's condition alone yields a two-particle threshold in every transverse Fourier fibre of the band transfer operator. If the centered band radius is \(r\), every transverse Fourier fibre has essential radius at most \(r^2\). At \(r>0\) some fibre has an isolated slowest mode of modulus \(r\) visible to two finite probes (Lemma~\ref{lem:band2}).
+
+We work on the plane with a finite alphabet, finite range, translation invariance and a strict single-site Dobrushin bound. Each hard material constructed here admits arbitrarily small computable changes within its stated class that make the all-local mass computable. We specify the tables, give a complete checked toy example and prove the general verifier correct by following its trajectories. Whether every hard material admits an eraser and whether computable masses are dense throughout the region remain open.
+
+\subsection*{Three measurements of decay}
+Write \(c_{fg}(z)=\operatorname{Cov}_\mu(f,\tau_zg)\), fix a primitive lattice step \(e\), and set \(a_k(f,g)=|c_{fg}(ke)|^{1/k}\). A probe is a function of finitely many spins. It is computable if its finite value table has computable entries. The all-local root and mass are
+\[
+ b=\sup_{f,g}\limsup_{k\to\infty}a_k(f,g),\qquad m_{\rm loc}=-\log b.
+\]
+We use \(b=0\) for infinite mass. A larger root means slower decay and, for positive finite mass, a longer correlation length \(1/m_{\rm loc}\). A Turing jump grants answers to halting questions about programs with access to the previous oracle. Exact degree means the number and the oracle compute each other.
+
+\begin{mainthm}[The degree of the readout]\label{th:hierarchy}
+At a computable interaction satisfying the standing assumptions, the ordinary root of a computable pair of probes, when it exists, is computable from \(0'\), its limsup root from \(0''\), and the all-local root from \(0'''\). Separate fixed computable materials attain each bound with exactly that degree. In the \(0'''\) material every finite pair has strictly smaller limsup root.
+\end{mainthm}
+\begin{mainthm}[Positivity and the convex bound]\label{th:geometry}
+A computable convex decay body gives a lower bound on the mass and equality at a differentiable interior optimum. Repeatability of every balanced finite product yields equality under the domination hypothesis of Section~\ref{sec:positive}. Attractive ordered spins, time-reflection-positive laws and the cluster models there have uniformly computable roots \(e^{-m_{\rm loc}}\), zero at infinite mass. A separate return formula computes the mass of communicating positive vertices.
+\end{mainthm}
+\begin{mainthm}[Where a hard rate can occur]\label{th:address}
+In full dimension a strict excess above the convex bound, in particular any noncomputable mass at a computable table, requires a unique maximizing corner. A hard all-local root may also arise as a supremum of limsup roots approached by successively larger probes and attained by no finite pair, as in the three-jump material. Each full interaction ball meeting the row class of Section~\ref{sec:erase} contains a rational-weight material with computable mass. An observable sparse record can determine a hard root, whereas superlinear records of subexponential multiplicity under the finite-energy hypothesis of Section~\ref{sec:records} have zero root.
+\end{mainthm}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.9cm,y=.65cm]
+\foreach \x/\lab in {0/{Independent diagonal chains},6/{One onsite coupling}} {
+\begin{scope}[shift={(\x,0)}]
+\draw[gray!70,dashed] (0,-.2)--(0,3.2);
+\fill (0,0) circle (2pt);
+\draw (0,3) circle (2pt);
+\node[left,font=\scriptsize] at (0,0) {\(0\)};
+\node[left,font=\scriptsize] at (0,3) {\(2ne\)};
+\node[below,font=\small] at (.55,-.22) {\lab};
+\end{scope}}
+\draw[->,thick,blue!55!black] (0,0)--(2.4,3);
+\draw[->,thick,blue!55!black] (6,0)--(7.2,1.5);
+\draw[->,thick] (7.2,1.5)--(6,3);
+\fill (7.2,1.5) circle (2.5pt);
+\node[right,font=\scriptsize] at (7.3,1.5) {\(\tanh |J|\)};
+\end{tikzpicture}
+\caption{Returning to the measured column. A spin propagating along one diagonal has zero correlation with the spin vertically above it. An onsite coupling joins the two species. The resulting path gives a correlation of at least \(q^{2n}\tanh |J|\) between fixed-column endpoints, where \(q\) is the bond correlation and the endpoint signs are chosen for the sign of \(J\). The cost of the single switch disappears on taking \(2n\)-th roots.}\label{fig:return}
+\end{figure}
+\begin{center}\small
+\begin{tabular}{@{}p{.28\linewidth}p{.37\linewidth}p{.27\linewidth}@{}}
+\toprule
+Measurement or hypothesis & Sharp degree or computed value & Mechanism\\\midrule
+Fixed computable probes & One or two jumps & Limit or tail supremum\\
+All finite probes & Three jumps & Growing support\\
+Smooth optimum & Exact convex mass & A fixed-column singularity\\
+Positive joins & Matching root bounds & Repeatable finite products\\
+Communicating vertex & Matching root bounds & Singleton returns\\\bottomrule
+\end{tabular}
+\end{center}
+
+Kanter obtained incomputable correlation functions for particular observables in classical systems \cite[p.~332, abstract]{kanter}. Gu, Weedbrook, Perales and Nielsen obtained undecidable correlation length in ground-state encodings of periodic Ising lattices \cite[p.~5 of the preprint, item~2]{gu}. The distinction here is that a unique high-temperature state has effective finite marginals and a common exponential envelope. Even together, these data need not give a computable modulus for extracting the sharp exponent. For probabilistic cellular automata, Marcovici and Taati prove exponential ergodicity at positive rates in the presence of a stationary Bernoulli measure, and computable inseparability of the class with a uniform stationary Bernoulli measure and the class with no stationary Bernoulli measure in spatial dimension at least two \cite[Thms.~1 and 3]{mt}. The row processes used below have one spatial dimension. Critical quantum gap exponents offer a different higher-degree example: a thermodynamic limit followed by a coupling limit realizes the nonnegative \(\Delta^0_3\) reals \cite[Thm.~1.4 (Planar register broadcast)]{gap}. Here the interaction stays fixed as the probe separation grows.
+
+Section~\ref{sec:degrees} proves the upper bounds and identifies the witnesses. Readers interested in Gibbs measures can go directly to the convex bound in Section~\ref{sec:convex} and the positivity arguments that follow. The spectral estimates are proved in Appendix~\ref{app:band}; the finite rules and the timing of the computations appear in Appendices~\ref{app:compiler}--\ref{app:clocks}.

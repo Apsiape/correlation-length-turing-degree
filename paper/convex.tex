@@ -1,0 +1,23 @@
+\section{A convex lower bound on directional mass}\label{sec:convex}
+Allow the distant probe to move in both lattice directions. For each fixed normalized pair take all nonzero-covariance subsequential limits
+\[
+ \frac{x}{-\log |c_{fg}(x)|},\qquad |x|\longrightarrow\infty.
+\]
+The closed convex hull of these limits and zero is \(K\). Fixed normalizations of a probe have no effect. Write \(h_K(t)=\max_{y\in K}t\cdot y\) and \(K^\circ=\{t:h_K(t)\le1\}\). A computable name for a compact set here means a procedure producing finite rational polytopes within any prescribed Hausdorff error.
+
+\begin{theorem}\label{th:body}
+The symmetric compact body \(K\) is uniformly computable from the table. The interior of the common domain of absolute exponential summability of the \(c_{fg}\) is \(\{t:h_K(t)<1\}\), with closure \(K^\circ\). The directional mass satisfies
+\[
+ m_{\rm loc}(e)\ge m_K(e):=\sup_{h_K(t)<1}t\cdot e.
+\]
+The bound is individually computable at each computable table, uniformly so on full-dimensional bodies. If, in coordinates \(t=(s,a)\) with \(a=t\cdot e\), the upper boundary is locally a graph \(a=\kappa(s)\) over an open interval, with the region below it interior and an interior maximizer where \(\kappa\) is differentiable, then \(m_{\rm loc}=m_K\). In full dimension a strict gap requires a unique maximizing corner of \(K^\circ\).
+\end{theorem}
+\begin{proof}
+In a rational slicing, consecutive separating bands form a Markov chain. For its centered transition radius \(r\), a band spacing of \(P\) lattice levels gives \(h_K(u)=P/(-\log r)\) in the primitive normal direction \(u\). Screening gives the upper bound. For \(r>0\), the fibre essential radius is at most \(r^2\), so a top fibre has an isolated pole seen by fixed physical row tests. Fourier inversion and an exponentially small transverse tail yield moving endpoints realizing the lower bound. At \(r=0\) screening suffices. Corollary~\ref{cor:support} proves the identity and constructs the Hausdorff approximations. A subsequence violating a tilt with \(h_K>1\) prevents summability. At a tilt with \(h_K<1\) the comparison estimate leaves an exponential margin. Taking the radial closure includes \(h_K=1\) irrespective of convergence there.
+
+Summability on the measured column bounds each pair's root by \(e^{-t\cdot e}\). Strict rational interior tilts enumerate upper bounds on \(e^{-m_K}\) for every table. When \(K\) has interior, symmetry gives an inner ball about zero. Search for one by minimizing its computable support function on the unit circle. The radius bounds the polar, and a support-function net or a Hausdorff bracket with inner and outer parallel bodies computes its directional maximum. If \(K=\{0\}\) the bound is infinite. A nontrivial segment has infinite bound off its span and reciprocal radial length on its span in units of \(e\). On that span the radial length is obtained from the support in the parallel unit direction. These case choices establish individual computability also in lower dimension.
+
+Lemma~\ref{lem:band3} continues every two-point series meromorphically across the physical boundary. At an interior smooth optimum the supporting line is horizontal. A genuine pole there either is purely temporal or has spatial branches approaching the contour from both sides. Corollary~\ref{cor:smooth} selects a finite translate whose column coefficient detects it. This attains the convex root. Two maximizing points in a full-dimensional polar give a horizontal boundary segment with a smooth interior point. A unique smooth maximum also gives equality. At a transverse endpoint of the projected polar, a horizontal support and a vertical support already give a corner. These alternatives prove the assertion.
+\end{proof}
+
+This use of a pole at an optimizing tilt is the smooth-point mechanism of analytic combinatorics \cite[Thms.~3.1 and 3.3]{pw}. Its transfer to all-probe Gibbs masses with a computable body is to our knowledge new. The geometric conclusion is a necessary condition for a strict gap. It gives an address for lost signed returns without assigning a mass from the shape of a corner alone.

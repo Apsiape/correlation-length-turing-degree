@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: |-
+  Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
+title: "The Turing degree of a correlation length depends on the readout"
+version: 1.0.0
+date-released: '2026-12-08'
+license: CC-BY-4.0
+authors:
+  - family-names: Douglas
+    given-names: Seth
+    orcid: https://orcid.org/0009-0007-4708-3252
+  - family-names: Mghirbi
+    given-names: Nidhal
+    orcid: https://orcid.org/0009-0005-6534-1118
+keywords: ["correlation length", "Turing degree", "arithmetical hierarchy", "Dobrushin uniqueness", "Gibbs measures", "decay of correlations", "Ornstein-Zernike theory", "computability in statistical mechanics", "probabilistic cellular automata", "uncomputability"]
+abstract: "What can a correlation length encode when finite correlations are analytic in the interaction and computable for computable interactions and probes? For computable translation-invariant planar finite-range interactions in Dobrushin's uniqueness regime, the sharp upper Turing degree depends on the measurement. Along a fixed lattice direction, take the kth root of the absolute covariance at separation k. For a computable probe pair, one Turing jump suffices for its limit when it exists and two for its limsup; three suffice for the supremum of these limsups over finite probes. A separate fixed computable interaction realizes each degree. In the three-jump example every finite pair has limsup root strictly below the all-local supremum. For computable inputs, all the uncomputability enters in taking a limit, a limsup or a supremum of limsups. A computable convex body bounds the directional mass from below. Equality holds at a smooth interior optimum. Dobrushin's condition alone gives a two-particle threshold: in every transverse Fourier fibre of the band transfer operator the essential spectral radius is at most the squared band radius, and a positive band radius is attained in some fibre by an isolated mode that two finite probes detect. A common criterion makes the directional all-local mass computable for the attractive ordered spins, time-reflection-positive laws, zero-field ferromagnetic Potts models and linear and subgroup cluster models treated here. In these models, products of dominating correlations can be repeated along the measured column whenever their transverse displacements sum to zero. Because the convex bound is computable, every noncomputable mass exceeds it, and in full dimension such a gap requires a unique maximizing corner. For each hard material constructed here, arbitrarily small computable changes within its stated class make the all-local mass computable."

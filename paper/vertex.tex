@@ -1,0 +1,60 @@
+\section{An effective return formula for positive vertices}\label{sec:vertex}
+In \eqref{eq:walsh}, take a finite displacement set \(D\) with velocities of both signs and \(\gcd(D-D)=1\). Partition the character coordinates into nonempty fields \(V_d\) and allow every nonempty output tuple \(b\) with \(b_d\in V_d\), at every nonzero input \(a\). Let \(c_{ab}\ge0\), \(S=\sum_{a,b}c_{ab}<1\), and suppose \(4m(m-1)S/(1-S)<1\) for the \(m\)-site stencil. The iid-row and bridge identities of Section~\ref{sec:degrees} apply. More generally, the graph proof needs disjoint nonannihilating ports and a maximum positive row sum below one.
+
+\begin{theorem}\label{th:vertex}
+Suppose positive paths connect all nonempty finite patterns with their actual spatial coordinates. For one singleton, write \(q_k\) for its weight of return to its original site. With the tilted norms \(M_n(s)\) defined below,
+\[
+ e^{-m_{\rm loc}}=\sup_{k\ge1}q_k^{1/k}
+ =\inf_{s\in\mathbb Q,\,n\ge1} M_n(s)^{1/n}.
+\] This root is uniformly computable from the coefficients. The communication hypothesis holds on the relatively open dense subset with every allowed coefficient strictly positive.
+\end{theorem}
+Fix a one-bit singleton \(A_0\) at the origin. Denote by \(p_k(A,B')\) the sum over \(k\)-step paths between actual patterns.
+Represent a nonempty shape by shifting its leftmost site to zero. For real \(s\), multiply each transition weight by \(e^{s\Delta}\), where \(\Delta\) is the signed displacement of the leftmost site. Sum all transitions between the same two shapes to form \(T_s\). Powers telescope the tilt. Write \(v=\max|d|\), \(\eta=\max_a\sum_b c_{a,b}<1\) and \(M_n(s)=\sup_A(T_s^n{\bf1})(A)\). A row with \(j\) occupied sites has total untilted outgoing weight at most \(\eta^j\). Its minimum coordinate moves by at most \(v\) per tick because finite speed bounds every arrival and the previous leftmost site has a descendant.
+
+Each \(M_n(s)\) is computable uniformly from the table, \(n\), and a computable \(s\). Rows with more than \(H\) occupied sites contribute at most \(e^{nv|s|}\eta^H\), on their initial tick. Choose \(H\) for a prescribed additive tolerance using a strict positive rational upper bound on \(\eta\) below one. For the remaining rows compress each gap larger than \(2vn+1\) to \(2vn+1\). Its two sides have disjoint cones for all \(n\) ticks. The left component determines the minimum and the right component contributes only its untilted total weight. Compression preserves the answer exactly. The compressed maximum is finite, with the displayed error for omitted rows.
+
+Submultiplicativity and the fixed displacement between any pair of endpoints give
+\[
+ r(s)=\lim_n M_n(s)^{1/n}=\inf_n M_n(s)^{1/n},\qquad
+ b_{\rm loc}\le h:=\inf_s r(s).                                      \tag{5.1}\label{eq:vertex2}
+\]
+Since \(M_n(s')\le e^{nv|s-s'|}M_n(s)\) and conversely, rational tilts suffice. Certified upper approximations for rational tilts and integer lengths can be enumerated. Equality with \(b_{\rm loc}\) will use communication in actual space.
+
+\subsection{Separated fragments and finite sections}
+
+For each fixed \(s\) with \(r(s)>0\), we prove
+\[
+                  r(s)=\sup_{F\ {\rm finite}}\rho(T_s|_F).             \tag{5.2}\label{eq:vertex3}
+\]
+Here the principal restriction discards paths that leave \(F\). Choose \(n\) so that \(\eta^nM_n(s)<r(s)^n\), using the limit in \eqref{eq:vertex2}. Set \(P=T_s^n\), \(R_0=r(s)^n\). For sufficiently large \(H\), the row sums of \(P\) from more than \(H\) occupied sites are uniformly below \(R_0\). A shape with at most \(H\) sites and sufficiently large diameter splits at a gap wider than \(2vn\). Its left part contributes at most \(M_n(s)\), and its independent right part at most \(\eta^n\). Only the left part is tilted. Hence there is a finite set \(K\) and \(d_0<R_0\) such that every row of \(P\) outside \(K\) has sum at most \(d_0\).
+
+Suppose the supremum \(a\) of the radii of finite principal submatrices of \(P\) were below \(R_0\). Choose \(\max(a,d_0)<t_0<t<R_0\). On \(K\) form the finite matrix \(E(t)\) summing all paths returning to \(K\) with no intermediate visit, with an extra divisor \(t^\ell\) for length \(\ell\ge1\) in \(P\)-steps. The outside bound gives convergence. If \(\rho(E(t))<1\), then \(\sum_{j\ge0} t^{-j}P^j{\bf1}\) is uniformly bounded over starting rows. Indeed, paths avoiding \(K\) have a geometric sum. For paths hitting \(K\), sum their initial travel to \(K\), successive excursions, and final unfinished excursion. The initial and final sums are bounded by geometric series in \(d_0/t\) with at most a bounded factor for leaving \(K\). The middle sum is bounded by \(\sum_{m\ge0}E(t)^m\). This implies \(r(P)\le t<R_0\), impossible.
+
+Therefore \(\rho(E(t))\ge1\). All returns have length at least one, so \(E(t_0)\ge(t/t_0)E(t)\) and \(\rho(E(t_0))>1\). Some finite cutoff on return length still has radius greater than one by finite-matrix continuity. The rows of \(P\) have finite support. The selected excursions lie in a finite set \(L\), and concatenating them makes the sum over returns at denominator \(t_0\) diverge there. Decomposition at successive visits to \(K\) is unique. It follows that \(\rho(P|_L)\ge t_0>a\), another contradiction. Finally enlarge \(L\) by the finitely many intermediate shapes of its \(n\)-tick transitions. Then \(P|_L\) is entrywise bounded, on \(L\), by the \(n\)-th power of this enlarged principal restriction of \(T_s\). This proves the lower direction of \eqref{eq:vertex3}. The upper direction follows from positivity. The algorithm needs none of the non-effective choices in this argument.
+
+\subsection{A tilted mode returns to the same spatial column}
+
+Assume the graph on \textbf{actual nonempty finite patterns} is strongly connected by positive paths. A chosen one-bit singleton \(A_0\) then reaches its translates by both \(+1\) and \(-1\). Its shape has closed paths of positive and negative net displacement. Exhaust the shapes by increasing finite strongly connected sets \(F_j\) containing those loops. Include paths to and from \(A_0\) as necessary. Write \(r_j(s)=\rho(T_s|_{F_j})\). These positive continuous functions increase to \(r(s)\) by \eqref{eq:vertex3}. The two fixed loops bound each \(r_j(s)\) below by positive constants times exponentials with slopes of opposite sign. They also ensure \(r(s)>0\). Since \(r_j(0)\le\eta\), all minimizers lie in a common compact interval. Thus
+\[
+                         \min_s r_j(s)\ \uparrow\ h.                   \tag{5.3}\label{eq:vertex4}
+\]
+Indeed, along any convergent subsequence of minimizers with limit \(s_*\), the limit of the minima is at least \(r_i(s_*)\) for every fixed \(i\). Take the supremum and apply \eqref{eq:vertex2}.
+
+Fix \(j\) and a minimizing \(s_j\). Let \(\lambda=r_j(s_j)\). On the finite restriction normalize each displacement-resolved edge by multiplying its tilted weight by \(v_B/(\lambda v_A)\), with \(v>0\) the right Perron vector. This yields a finite irreducible Markov chain with labeled edges. Its stationary mean displacement equals \((d/ds)\log r_j(s_j)=0\). Differentiating the Perron equation and multiplying by the left Perron vector proves this identity, using stationary weights proportional to the products of the left and right vector entries. The positive eigenvalue is simple also for a periodic irreducible matrix. By the finite-chain ergodic theorem applied to successive labeled edges \cite[Thm.~1.10.2]{norris}, time-averaged displacement from any start converges to this mean.
+
+Start at \(A_0\). For each \(\epsilon>0\), normalized path weight in \(|x|\le\epsilon k\) tends to one. Some endpoint, a shape in \(F_j\) and an integer \(x\), captures at least an inverse-polynomial share. Undoing Perron normalization and the tilt gives untilted weight at that endpoint at least a fixed positive multiple of \(\lambda^k e^{-|s_j|\epsilon k}/(1+k)\) for large \(k\). For each of the finitely many shapes, fix a positive path to \(A_0\) at the same location. Append its translate at \(x\), then repeat the fixed unit-displacement paths toward zero. This correction can use the whole graph. Its length is at most \(K_j(1+|x|)\) and its weight at least \(\exp[-K'_j(1+|x|)]\). The result is a return to the identical physical pattern. Taking roots at the actual elapsed length and then letting \(\epsilon\downarrow0\) gives a lower root at least \(\lambda\). In particular \(\lambda\le\eta<1\), so the increased length cannot reduce a root of a weight bounded by one.
+
+Write \(q_k=p_k(A_0,A_0)\). Concatenation gives \(q_{mk}\ge q_k^m\). Combining this with the finite-row reduction, \eqref{eq:vertex2} and \eqref{eq:vertex4} gives the certificate identity
+\[
+ \boxed{\sup_{k\ge1}q_k^{1/k}=b_{\rm loc}
+                =\inf_{\substack{s\in\mathbb Q\\n\ge1}} M_n(s)^{1/n}.} \tag{5.4}\label{eq:vertex5}
+\]
+Every \(q_k\) is a finite cone sum. Enumerate lower bounds from the left and upper bounds from the right until the desired accuracy is certified. Since \(0<b_{\rm loc}\le\eta<1\), computing its negative logarithm terminates. The algorithm needs a coefficient name and the communication promise. It needs no zero tests, return-time modulus or supplied Perron data. The single row character \(A_0\) attains the optimal limsup root under this promise.
+
+\subsection{Routing with positive coefficients}
+
+Strict positivity of every allowed coefficient implies the actual-space communication used above. Sums of \(n\) displacements can realize any fixed finite set of differences simultaneously for all sufficiently large \(n\). Subtract \(\min D\), leaving a set containing zero and its maximum \(q\), with gcd one. For each residue mod \(q\), fix a nonnegative sum of these elements in that residue. Such sums exist since the semigroup they generate in the finite cyclic group is a group. Add copies of \(q\) and pad with zeros to length \(n\). This reaches every integer a fixed distance from both endpoints of \([0,nq]\). Translating back proves the assertion because the original extreme velocities have opposite signs.
+
+To send an arbitrary pattern to \(A_0\) at a prescribed position, route all its occupied sites to one site at a common time, then emit the prescribed singleton on its designated port. Use unions of paths, assigning a nonzero bit on each used edge. Every intermediate mask admits the required nonempty outgoing tuple. Conversely, a nonzero \(d\)-field of a target at \(y\) forces a parent at \(y-d\). Reach all these required parents from \(A_0\) at a common time using unions of paths. On the final tick each parent emits precisely its demanded bits. Every selected parent has at least one demand. This realizes the entire target, including several incoming fields at one site, with no unwanted output.
+
+Strictly positive rational coefficients approximate any point of the cone and retain the open price budget. The corresponding finite physical log weights vary continuously. Tilted Perron theory and the drift calculation are classical. Their use here to compute the all-local root is to our knowledge new.
