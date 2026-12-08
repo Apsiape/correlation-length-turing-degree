@@ -3,6 +3,7 @@ message: |-
   Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
 title: "The Turing degree of a correlation length depends on the readout"
 version: 1.0.0
+doi: "10.5281/zenodo.24967773"
 date-released: '2026-12-08'
 license: CC-BY-4.0
 authors:
